@@ -39,7 +39,7 @@ src/
     └── security.css          security page only
 public/
 ├── site.js                   all behaviour: order engine, brief form, menu, sticky bar, drawings
-├── images/build-stack.webp   "What we build" illustration (sample data)
+├── images/build-stack-*.webp "What we build" illustration, 1200/1800/2400w (sample data; 4K source is local)
 └── logo-ink.png              wordmark, used as a CSS mask in the nav and footer
 ```
 

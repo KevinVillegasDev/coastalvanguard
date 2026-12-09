@@ -220,7 +220,7 @@ export const homeBody = `
     </div>
     <figure class="stack" aria-labelledby="stack-cap">
 
-      <img class="stack-img" src="/images/build-stack.webp" width="1600" height="1496" alt="" loading="lazy" decoding="async">
+      <img class="stack-img" src="/images/build-stack-1800.webp" srcset="/images/build-stack-1200.webp 1200w, /images/build-stack-1800.webp 1800w, /images/build-stack-2400.webp 2400w" sizes="(min-width: 90rem) 33rem, 36rem" width="2400" height="2239" alt="" loading="lazy" decoding="async">
       <figcaption class="cap" id="stack-cap"><span class="hatch" aria-hidden="true"></span><span>Illustrative interfaces, sample data.</span></figcaption>
     </figure>
     </div>
