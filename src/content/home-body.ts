@@ -340,7 +340,7 @@ export const homeBody = `
   <div class="wrap about-grid">
     <div class="about-text">
       <h2 class="h2" id="about-title">A small studio, on purpose.</h2>
-      <p>Kevin served as an Army nurse, then moved into go-to-market engineering, building the systems sales and operations teams run on. He builds software around how your team actually works, and treats patient data the way a nurse is trained to. The person who scopes your project is the person who builds it.</p>
+      <p>Kevin served as an Army nurse, then moved into go-to-market engineering, building the systems sales and operations teams run on. He builds software around how your team actually works. The person who scopes your project is the person who builds it.</p>
     </div>
     <dl class="tb about-block">
       <div class="tb-name tb-wide"><dt>Name</dt><dd>Kevin Villegas</dd></div>
