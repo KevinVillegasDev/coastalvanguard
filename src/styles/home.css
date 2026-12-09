@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Homepage only: loaded by src/app/page.tsx after site.css.
+   ========================================================================== */
+
+/* ---- What we build: problem first (broad-plan 3.5) ----
+   A parts list, not a card grid: a 1px ink rule on top of the list and a hairline between rows. Each row is a
+   buyer's problem (the h3, lead size, like the Work card titles) and the kind of software that fixes it (the
+   bold run-in, in ink), then what it covers. From 64rem the problem sits on the hero's five columns and the
+   software on its seven, so the list lines up with the notes | engine split above it; there the text runs the
+   full seven columns, so every row is two lines. */
+.fixes { border-top: 1px solid var(--ink); }
+.fix { display: grid; gap: var(--s2); padding-block: var(--s4); }
+.fix + .fix { border-top: 1px solid var(--line); }
+.fix > .h3 { font-size: var(--t-lead); line-height: 1.3; }
+.fix > p { max-width: var(--measure); }
+.fix strong { font-weight: 600; color: var(--ink); }
+@media (min-width: 64rem) {
+  .fix { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: baseline; }
+  .fix > .h3 { grid-column: 1 / span 5; padding-right: var(--s5); }
+  .fix > p { grid-column: 6 / -1; max-width: none; }
+}
+
+/* ---- Work cards ----
+   A card is one column of a drawing sheet: a 1px ink rule on top, the case title, its outcome, then one link.
+   From 56rem three across, each link on one line at the foot of the row. */
+.cards { display: grid; gap: var(--s7); }
+.card { display: grid; gap: var(--s3); align-content: start; min-width: 0; padding-top: var(--s5); border-top: 1px solid var(--ink); }
+.card > .link-cta { justify-self: start; }
+.card-body { display: grid; gap: var(--s4); align-content: start; }
+.card-body p { max-width: var(--measure); }
+.card-title { font-size: var(--t-lead); line-height: 1.3; letter-spacing: -0.005em; max-width: 21em; }
+@media (min-width: 56rem) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s6); }
+  .cards > .card { display: flex; flex-direction: column; }
+  .cards > .card > .link-cta { margin-top: auto; align-self: flex-start; }
+}
+
+/* The "Describe it" card (broad-plan 3.6): a blank sheet after the three projects. A 1px dashed box in markup
+   blue, no fill, always shown in full. From 56rem it spans the row; from 64rem its title, text and link sit on
+   one line, with the text and the link on the same columns as the second and third cards above (the columns
+   are offset by the box's padding, so only the title is inset). */
+.card--yours { padding: var(--s5); border: 1px dashed var(--accent-deep); border-radius: var(--r-2); }
+@media (min-width: 56rem) {
+  .cards > .card--yours { grid-column: 1 / -1; }
+}
+@media (min-width: 64rem) {
+  .cards > .card--yours {
+    --c: calc((100% + 2 * var(--s5) - 2 * var(--col-gap)) / 3);
+    display: grid; grid-template-columns: calc(var(--c) - var(--s5)) var(--c) minmax(0, 1fr);
+    column-gap: var(--col-gap); align-items: baseline;
+  }
+  .cards > .card--yours > .card-title { padding-right: var(--s4); }
+  .cards > .card--yours > .link-cta { margin-top: 0; }
+}
+
+/* ---- Hero: the H1's second line is the audience line (broad-plan 3.3). It is set at two-thirds of the
+   headline's size, so the longer line ("For clinics, sales teams and service businesses.") runs about the
+   width of "Software that knows your rules." above it and the engine keeps its place in the first screen. ---- */
+.hero-title > span + span { font-size: 0.66em; letter-spacing: -0.02em; margin-top: 0.08em; }
+
+/* ---- How we work ----
+   From 40rem (JS on) each step shows its first sentence; "What happens at each step" reveals the second.
+   Phones keep site.css's composition (the five titles; the button reveals both sentences). Without JS the
+   button stays hidden and every sentence shows. */
+@media (min-width: 40rem) {
+  html.js .steps-box > .more { display: inline-flex; margin-top: var(--s6); }
+  html.js .steps-box:not(.is-open) .step-more { display: none; }
+}
+/* From 64rem the section head sits inside the disclosure box, and the button takes the room to the right of
+   the heading, bottom-aligned with it, so the disclosure adds no height. Without JS (no button) the head and
+   the steps stack as usual. */
+@media (min-width: 64rem) {
+  html.js .steps-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--col-gap); }
+  html.js .steps-box > .sec-head { grid-area: 1 / 1; }
+  html.js .steps-box > .steps { grid-area: 2 / 1 / 3 / 3; }
+  html.js .steps-box > .more { grid-area: 1 / 2; align-self: end; margin: 0 0 var(--s8); }
+}
+
+/* ---- Security band: the six points close on the practice's side note and the link to the full standard.
+   From 64rem the close sits on the standard's own three columns: the note under the first two, the link
+   under the third, on the note's first line. Then the band's one act-here button. ---- */
+.safe-foot {
+  display: grid; gap: var(--s2); justify-items: start;
+  margin-top: var(--s5); padding-top: var(--s4); border-top: 1px solid var(--band-line);
+}
+.safe-foot .side-note { padding-top: 0; border-top: 0; }
+@media (min-width: 64rem) {
+  .safe-foot { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--s6); align-items: first baseline; }
+  .safe-foot .side-note { grid-column: 1 / span 2; }
+  .safe-foot .link-cta { grid-column: 3; }
+}
+#security .sec-close { justify-items: start; }
+
+/* ---- About: the title block has three cells (Name across the top; Role | Based in). site.css draws the
+   hairline between Role and Based in (child 3); nothing extra is needed here. ---- */
+
+/* ---- Phones (< 40rem): tighter card rhythm. With JS (lean-plan 2.12, broad-plan 4.2), a tighter band rhythm,
+   and each What we build row shows its problem and the kind of software, with what each one covers behind
+   "What each one covers" (site.css shows the button; site.js toggles .is-open). Without JS, or from 40rem up,
+   everything shows. "Running a clinic?" in the hero shows at every width (site.css sets its type). ---- */
+@media (max-width: 39.99rem) {
+  .safe-foot { margin-top: var(--s4); }
+  .cards { gap: var(--s6); }
+  .card { padding-top: var(--s4); }
+  .card--yours { padding: var(--s4); }
+  html.js { --band-y: 3rem; --band-y-tight: 2.5rem; }
+  html.js .fixes-box:not(.is-open) .fix-more { display: none; }
+}
+
+/* ---- Hero, stacked (below 73rem): the engine's caption ("One example, with sample rules and sample data.
+   Yours will be different.") reads first, above the engine, so the framing sits in the first screen on
+   phones and tablets (390x844: top at 654px instead of 1,748px). DOM order and aria-labelledby are unchanged.
+   From 73rem (notes | engine split) it stays under the engine: above it, it would push the commission row
+   below a 900px fold (942px against 893px), and the split hero is sized so the status chip and the
+   commission clear that fold. ---- */
+@media (max-width: 72.99rem) {
+  .engine { display: flex; flex-direction: column; }
+  .engine > #engine-cap { order: -1; margin: 0 0 var(--s2); }
+}
+
+/* "Your project, your rules": the proof line sits under the invitation, quieter than it (2026-09-23). */
+.card--yours .card-body { display: grid; gap: var(--s2); }
+.card--yours .card-proof { color: var(--muted); font-size: var(--t-caption); line-height: 1.45; }
+
+/* ==========================================================================
+   What we build: the six rows on the left, an image of three illustrative sample-data screens on the
+   right (80rem and up; narrower, the rows run full width and the stack is left out).
+   ========================================================================== */
+
+.stack { display: none; margin: 0; }
+@media (min-width: 80rem) {
+  .build-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--s8); align-items: start; }
+  /* In the narrower left column each row stacks: problem, then the software that fixes it. */
+  .build-grid .fix { display: grid; grid-template-columns: none; gap: var(--s2); }
+  .build-grid .fix > .h3, .build-grid .fix > p { grid-column: auto; padding-right: 0; }
+  .stack { display: block; position: sticky; top: calc(var(--nav-h) + var(--s6)); }
+}
+/* 80-90rem laptops: an even split, so the image stays large enough to read. */
+@media (min-width: 80rem) and (max-width: 89.99rem) {
+  .build-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s7); }
+}
+
+.stack-img { display: block; width: 100%; height: auto; }
+#stack-cap { margin-top: var(--s2); }
+

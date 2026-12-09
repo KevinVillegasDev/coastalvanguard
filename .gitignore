@@ -37,3 +37,8 @@ next-env.d.ts
 
 # Misc
 .claude
+
+# Redesign working files stay LOCAL. The repo is public, and these hold client-sensitive notes (see docs/redesign/HANDOFF.md).
+/docs/redesign/
+# Prototype pages must never be published (Vercel serves public/). Remove this line only for a deliberate preview branch.
+/public/prototypes/

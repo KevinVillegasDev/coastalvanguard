@@ -1,85 +1,59 @@
-import type { Metadata } from "next";
-import { Bricolage_Grotesque, Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
+import type { Metadata, Viewport } from "next";
+import { Instrument_Sans, Martian_Mono } from "next/font/google";
+import Script from "next/script";
+import "@/styles/site.css";
 
-const bricolage = Bricolage_Grotesque({
+// Self-hosted by next/font. site.css reads these as --font-instrument / --font-martian and follows them with
+// its own tuned Arial fallbacks, so next/font's generated fallback is turned off.
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-bricolage",
+  axes: ["wdth"],
+  variable: "--font-instrument",
   display: "swap",
-  axes: ["opsz"],
+  adjustFontFallback: false,
 });
-
-const inter = Inter({
+const martian = Martian_Mono({
   subsets: ["latin"],
-  variable: "--font-inter",
+  axes: ["wdth"],
+  variable: "--font-martian",
   display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://coastalvanguard.com"),
-  title: "Coastal Vanguard — One team for your whole digital presence",
+  metadataBase: new URL("https://www.coastalvanguard.com"),
+  title: {
+    default: "Coastal Vanguard | Custom software for clinics, sales and service teams",
+    template: "%s | Coastal Vanguard",
+  },
   description:
-    "Coastal Vanguard is a full-service digital agency — web, SEO, Google & Meta ads, automation and analytics, handled by one accountable team. No middlemen, no vendor lock-in.",
-  keywords: [
-    "digital agency",
-    "web design",
-    "SEO",
-    "Google Business Profile",
-    "paid advertising",
-    "website audit",
-    "marketing automation",
-    "CRM integration",
-    "analytics",
-  ],
-  openGraph: {
-    title: "Coastal Vanguard — One team for your whole digital presence",
-    description:
-      "Full-service digital agency — web, SEO, Google & Meta ads, automation and analytics, handled by one accountable team. Start with a free website audit.",
-    type: "website",
-    url: "/",
-    siteName: "Coastal Vanguard",
-    images: [
-      {
-        url: "/hero-peak.jpg",
-        width: 1672,
-        height: 941,
-        alt: "Coastal Vanguard — one team for your whole digital presence",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-  },
+    "Custom software for the rules your business runs on: portals, approvals, pricing, payouts and connected tools. Clinic systems designed around HIPAA safeguards.",
+  openGraph: { type: "website", siteName: "Coastal Vanguard", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#f5f6f8",
+  colorScheme: "light",
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${bricolage.variable} ${inter.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    // The inline script below adds the `js` class before first paint (it arms the drawing and sticky-bar
+    // styles), so <html>'s class differs from the server render on purpose.
+    <html lang="en" className={`${instrument.variable} ${martian.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body>
-        {/* Gates entrance animations behind JS before first paint; without JS the CSS
-            shows everything. If hydration never lands (bundle blocked/failed), drop the
-            gate after 3.5s so the page is never left blank — ScrollFx sets the flag. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "document.documentElement.classList.add('js');setTimeout(function(){if(!window.__cvHydrated)document.documentElement.classList.remove('js')},3500);",
-          }}
-        />
         {children}
+        {/* All page behaviour (order engine, brief form, menu, sticky bar, drawings). Runs after hydration;
+            each block only acts when its own elements are on the page. */}
+        <Script src="/site.js" strategy="afterInteractive" />
       </body>
     </html>
   );

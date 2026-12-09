@@ -1,0 +1,79 @@
+/* Security page only: loaded by src/app/security/page.tsx after site.css. */
+  /* ==== Security page only (scoped to .sec-page). The nav's current-page underline is shared (site.css). ==== */
+
+  /* The page opens on the band. It starts right under the nav (a hard edge; the tonal wedge that leads into the
+     band on the homepage would sit under the sticky nav here), and keeps the wedge on the way out to the footer. */
+  .sec-page { padding-top: var(--band-y-tight); }
+  .sec-page::before { display: none; }
+  .sec-page h1 { color: var(--band-ink); }   /* site.css inks h2-h4 on the band; this page's H1 is the band's head */
+
+  /* The document: each part is a hairline-topped row. From 64rem the part's heading sits in a left rail
+     (columns 1-4, sticky while its part scrolls) and the content in columns 5-12, like the homepage FAQ. */
+  .sec-doc { margin-top: var(--s8); border-bottom: 1px solid var(--band-line); }
+  .sec-part { display: grid; gap: var(--s5); padding-block: var(--s6) var(--s7); border-top: 1px solid var(--band-line); }
+  .sec-part-body { min-width: 0; }
+  @media (min-width: 64rem) {
+    .sec-doc { margin-top: var(--s9); }
+    .sec-part { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); padding-block: var(--s7) var(--s8); }
+    .sec-part-head { grid-column: 1 / span 4; }
+    .sec-part-head h2 { position: sticky; top: calc(var(--nav-offset) + var(--s5)); max-width: 12em; }
+    .sec-part-body { grid-column: 5 / -1; }
+  }
+
+  /* The nine items as a spec list: number and term, then what it covers. Numbered so a reader can refer to
+     "item 4"; the number is decoration for assistive tech (the terms carry the meaning). */
+  .sec-page .safeguards { display: block; counter-reset: sg; }
+  .sec-page .safeguards > div {
+    counter-increment: sg; display: grid; gap: var(--s1);
+    padding-block: var(--s4); border-top: 1px solid var(--band-line);
+  }
+  .sec-page .safeguards > div:first-child { border-top: 0; padding-top: 0; }
+  .sec-page .safeguards dt, .sec-page .safeguards dd { display: block; }
+  .sec-page .safeguards dt { display: flex; gap: var(--s3); align-items: baseline; }
+  .sec-page .safeguards dt::after { content: none; }
+  .sec-page .safeguards dt::before {
+    content: counter(sg, decimal-leading-zero) / "";
+    font-family: var(--font-mono); font-stretch: 87.5%; font-size: var(--t-caption); font-weight: 400;
+    font-variant-numeric: tabular-nums lining-nums; letter-spacing: 0; color: var(--band-muted);
+  }
+  .sec-page .safeguards dd { margin: 0; max-width: var(--measure); }
+  @media (min-width: 40rem) {
+    .sec-page .safeguards > div { grid-template-columns: 13.5rem minmax(0, 1fr); column-gap: var(--s6); padding-block: var(--s5); }
+    .sec-page .safeguards > div:first-child { padding-top: var(--s1); }
+  }
+
+  /* The BAA answer: one paragraph at body measure, in the band's body ink. */
+  .sec-answer { max-width: var(--measure); }
+
+  /* Close: the warning, then the vetting line and the act-here button. Aligned to the content column from 64rem. */
+  .sec-page .sec-close { margin-top: var(--s7); }
+  @media (min-width: 64rem) {
+    .sec-page .sec-close { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); margin-top: var(--s8); }
+    .sec-page .sec-close > * { grid-column: 5 / -1; }
+  }
+  @media (max-width: 39.99rem) {
+    .sec-page { padding-top: var(--s7); }
+    .sec-doc { margin-top: var(--s7); }
+    .sec-part { gap: var(--s4); padding-block: var(--s5) var(--s6); }
+  }
+
+  /* Print (this is the page a vetter saves as a PDF): the band prints as ink on paper through its own tokens, the
+     site chrome and buttons drop away, the footer keeps its Contact column (info@coastalvanguard.com, so the
+     vetting line can be acted on from paper), and the drawing prints fully drawn. */
+  @media print {
+    .band--dark.sec-page {
+      --band: #fff; --band-2: #fff; --band-grid: #fff;
+      --band-ink: var(--ink); --band-muted: var(--ink-2); --band-accent: var(--accent);
+      --band-line: var(--line); --band-line-strong: var(--line-strong);
+      padding-block: var(--s5) 0;
+    }
+    .sec-page::after, .skip, .nav-main, .btn--nav, .burger, .cta-bar, .sec-act .btn,
+    .foot-nav > div:not(:last-child), .foot-nav > div:last-child li:has(a[href*="#start"]) { display: none !important; }
+    .foot-nav a[href^="mailto"] { text-decoration: none; }
+    .site-head { position: static; }
+    .sec-part-head h2 { position: static; }
+    .phi-draw { stroke-dashoffset: 0 !important; transition: none !important; }
+    .phi-frame { box-shadow: none; }
+    .safeguards > div, .side, .sec-close { break-inside: avoid; }
+    .sec-part-head { break-after: avoid; }
+  }

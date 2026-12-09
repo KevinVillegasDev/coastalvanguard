@@ -1,29 +1,35 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import Hero from "@/components/sections/Hero";
-import Positioning from "@/components/sections/Positioning";
-import Services from "@/components/sections/Services";
-import Process from "@/components/sections/Process";
-import Quote from "@/components/sections/Quote";
-import Results from "@/components/sections/Results";
-import AuditCta from "@/components/sections/AuditCta";
-import ScrollFx from "@/components/effects/ScrollFx";
+import type { Metadata } from "next";
+import { homeBody } from "@/content/home-body";
+import "@/styles/home.css";
+
+const TITLE = "Coastal Vanguard | Custom software for clinics, sales and service teams";
+const DESCRIPTION =
+  "Custom software for the rules your business runs on: portals, approvals, pricing, payouts and connected tools. Clinic systems designed around HIPAA safeguards.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: "/" },
+};
+
+// Facts stated on the site only. No ratings or reviews.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  name: "Coastal Vanguard",
+  url: "https://www.coastalvanguard.com/",
+  logo: "https://www.coastalvanguard.com/logo-ink.png",
+  email: "info@coastalvanguard.com",
+  description: DESCRIPTION,
+  address: { "@type": "PostalAddress", addressLocality: "Los Angeles", addressRegion: "CA", addressCountry: "US" },
+};
 
 export default function Home() {
   return (
     <>
-      <Header />
-      <main id="top">
-        <Hero />
-        <Positioning />
-        <Services />
-        <Process />
-        <Quote />
-        <Results />
-        <AuditCta />
-      </main>
-      <Footer />
-      <ScrollFx />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: homeBody }} />
     </>
   );
 }
